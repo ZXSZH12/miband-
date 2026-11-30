@@ -1,0 +1,41 @@
+# Gradle / Android
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 原生构建
+# core/qemu 是 qemu-miwear 源码检出位置（scripts/ci/fetch-qemu-src.sh），不入库
+core/qemu/
+core/3rdparty/
+core/build/
+out/
+dist/
+
+# 签名私钥：入库后任何人都能签出可覆盖安装的 APK。自己保存，构建前放到 keystore/debug.keystore
+keystore/*.keystore
+keystore/*.jks
+*.keystore
+*.jks
+
+# 固件与设备数据（绝不可入库）
+*.bin
+*.rpk
+*.zip
+firmware/
+fixtures/
+!gradle/wrapper/gradle-wrapper.jar
+
+# 本机资料
+research/
+work/
+*.apk
+*.aab
+
+# CI 生成物：QEMU 产物注入位置（apk-with-core.yml 构建期生成，不入库）
+app/src/main/jniLibs/
+app/src/main/assets/qemu/
